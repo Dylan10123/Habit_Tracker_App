@@ -1,0 +1,82 @@
+### Registro de un usuario
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "name": "Tu nombre",
+  "email": "test@test.com",
+  "password": "123456"
+}
+
+### Inicio de sesión de un usuario
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@test.com",
+  "password": "123456"
+}
+
+### Obtener todos los hábitos (SUSTITUIR <token> por el que nos devuelva el login)
+GET http://localhost:3000/habits
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDYxNzg2ZjBkZGQwYmJhOTExNzlhOCIsImlhdCI6MTc4NjM0OTEzNSwiZXhwIjoxNzg2NDM1NTM1fQ.d-5eaf4knHTG6tvHGKJlgrARDk7gPz5-do3KWR7F_0Q
+
+### Crear un hábito
+POST http://localhost:3000/habits
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDYxNzg2ZjBkZGQwYmJhOTExNzlhOCIsImlhdCI6MTc4NjM0OTEzNSwiZXhwIjoxNzg2NDM1NTM1fQ.d-5eaf4knHTG6tvHGKJlgrARDk7gPz5-do3KWR7F_0Q
+
+{
+  "name": "TEST WEEKLY",
+  "category": "streak",
+  "color": "#ff00c8",
+  "targetFrequency": "weekly",
+  "timesPerPeriod": 3
+}
+
+### Editar un hábito
+PUT http://localhost:3000/habits/<id>
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDYxNzg2ZjBkZGQwYmJhOTExNzlhOCIsImlhdCI6MTc4NjM0OTEzNSwiZXhwIjoxNzg2NDM1NTM1fQ.d-5eaf4knHTG6tvHGKJlgrARDk7gPz5-do3KWR7F_0Q
+
+{
+  "name": "Ejercicio actualizado",
+  "category": "Salud",
+  "color": "#6366f1",
+  "targetFrequency": "weekly",
+  "timesPerPeriod": 3
+}
+
+### Eliminar un hábito
+DELETE http://localhost:3000/habits/<id>
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDYxNzg2ZjBkZGQwYmJhOTExNzlhOCIsImlhdCI6MTc4NjM0OTEzNSwiZXhwIjoxNzg2NDM1NTM1fQ.d-5eaf4knHTG6tvHGKJlgrARDk7gPz5-do3KWR7F_0Q
+
+### Obtener todos los logs
+GET http://localhost:3000/logs
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDYxNzg2ZjBkZGQwYmJhOTExNzlhOCIsImlhdCI6MTc4NjM0OTEzNSwiZXhwIjoxNzg2NDM1NTM1fQ.d-5eaf4knHTG6tvHGKJlgrARDk7gPz5-do3KWR7F_0Q
+
+### Obtener logs filtrados por hábito
+GET http://localhost:3000/logs?habitId=6a4777ff38a3353df27e0241
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDYxNzg2ZjBkZGQwYmJhOTExNzlhOCIsImlhdCI6MTc4NjM0OTEzNSwiZXhwIjoxNzg2NDM1NTM1fQ.d-5eaf4knHTG6tvHGKJlgrARDk7gPz5-do3KWR7F_0Q
+
+### Obtener logs filtrados por mes
+GET http://localhost:3000/logs?month=2026-08
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDYxNzg2ZjBkZGQwYmJhOTExNzlhOCIsImlhdCI6MTc4NjM0OTEzNSwiZXhwIjoxNzg2NDM1NTM1fQ.d-5eaf4knHTG6tvHGKJlgrARDk7gPz5-do3KWR7F_0Q
+
+### Obtener logs filtrados por hábito y mes
+GET http://localhost:3000/logs?habitId=6a4cc77e1efb73142638840b&month=2026-08
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDYxNzg2ZjBkZGQwYmJhOTExNzlhOCIsImlhdCI6MTc4NjM0OTEzNSwiZXhwIjoxNzg2NDM1NTM1fQ.d-5eaf4knHTG6tvHGKJlgrARDk7gPz5-do3KWR7F_0Q
+
+### Crear o actualizar un log
+POST http://localhost:3000/logs/6a575e8264ec69e1734b1eb1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDYxNzg2ZjBkZGQwYmJhOTExNzlhOCIsImlhdCI6MTc4NjM0OTEzNSwiZXhwIjoxNzg2NDM1NTM1fQ.d-5eaf4knHTG6tvHGKJlgrARDk7gPz5-do3KWR7F_0Q
+
+{
+  "date": "2026-08-06T23:30:00",
+  "note": "completado"
+}
+
+### Racha
+GET http://localhost:3000/stats/6a575e8264ec69e1734b1eb1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDYxNzg2ZjBkZGQwYmJhOTExNzlhOCIsImlhdCI6MTc4NjM0OTEzNSwiZXhwIjoxNzg2NDM1NTM1fQ.d-5eaf4knHTG6tvHGKJlgrARDk7gPz5-do3KWR7F_0Q
