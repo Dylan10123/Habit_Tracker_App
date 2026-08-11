@@ -32,3 +32,7 @@ coverage/
 
 # TypeScript
 *.tsbuildinfo
+
+# Lockfiles de otros gestores (este proyecto usa pnpm)
+package-lock.json
+yarn.lock
