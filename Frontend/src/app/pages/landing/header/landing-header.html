@@ -1,0 +1,40 @@
+@if (theme() !== 'navigation') {
+  <div
+    class="absolute inset-x-0 top-0 -z-10 h-60 backdrop-blur-md mask-b-from-[8rem] md:h-48 md:mask-b-from-[5rem]"
+    [class]="{
+      'bg-black/35': theme() === 'hero',
+      'bg-ivory/90': theme() === 'light',
+      'bg-forest/90': theme() === 'forest',
+    }"
+  ></div>
+}
+
+<header
+  class="page-grid items-center gap-y-5 py-6"
+  [class]="theme()"
+  [class.text-white]="theme() === 'hero'"
+  [class.text-ivory]="theme() === 'forest'"
+  [class.text-transparent]="theme() === 'navigation'"
+>
+  <a
+    href="#inicio"
+    class="col-span-2 inline-flex items-center gap-2.5 justify-self-start md:col-span-3"
+  >
+    <span
+      class="size-5 bg-current mask-[url(/images/brota-header-icon.svg)] mask-contain mask-no-repeat"
+    ></span>
+    <span class="text-xl font-bold tracking-widest">BROTA</span>
+  </a>
+  <nav
+    class="col-span-full row-start-2 flex justify-center gap-8 font-medium md:col-span-6 md:row-auto lg:gap-12 lg:text-lg"
+  >
+    <a href="#metodo">Método</a>
+    <a href="#progreso">Vista previa</a>
+  </nav>
+  <a
+    href="#demo"
+    class="col-span-2 col-start-3 row-start-1 justify-self-end rounded-full border border-current/60 px-6 py-2 font-semibold md:col-span-3 md:col-start-10 lg:text-lg"
+  >
+    Entrar <span class="sr-only">en la demo</span>
+  </a>
+</header>

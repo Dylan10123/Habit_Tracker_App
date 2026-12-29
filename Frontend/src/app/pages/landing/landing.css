@@ -1,0 +1,25 @@
+/* Cada sección muestra solo la parte de su cabecera que cruza sus límites. */
+main > section {
+  clip-path: inset(0);
+}
+
+main > section :focus-visible {
+  scroll-margin-top: 10rem;
+}
+
+/* La foto recorre el 70% de la distancia que recorre el texto. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero-forest {
+      animation: forest-scroll linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    @keyframes forest-scroll {
+      to {
+        transform: translateY(30%);
+      }
+    }
+  }
+}
