@@ -10,7 +10,7 @@
 }
 
 <header
-  class="page-grid items-center gap-y-5 py-6"
+  class="page-grid items-center gap-y-5 py-6 **:focus-visible:focus-ring"
   [class]="theme()"
   [class.text-white]="theme() === 'hero'"
   [class.text-ivory]="theme() === 'forest'"
@@ -31,10 +31,19 @@
     <a href="#metodo">Método</a>
     <a href="#progreso">Vista previa</a>
   </nav>
+  @let entryLabel = 'Entrar';
   <a
     href="#demo"
-    class="col-span-2 col-start-3 row-start-1 justify-self-end rounded-full border border-current/60 px-6 py-2 font-semibold md:col-span-3 md:col-start-10 lg:text-lg"
+    class="header-entry relative col-span-2 col-start-3 row-start-1 justify-self-end overflow-hidden rounded-full border border-current/60 px-6 py-2 font-semibold md:col-span-3 md:col-start-10 lg:text-lg"
   >
-    Entrar <span class="sr-only">en la demo</span>
+    {{ entryLabel }} <span class="sr-only">en la demo</span>
+    @if (theme() !== 'navigation') {
+      <span
+        aria-hidden="true"
+        class="entry-fill motion-hover absolute inset-0 grid place-items-center bg-current"
+      >
+        <span [class]="theme() === 'light' ? 'text-ivory' : 'text-forest'">{{ entryLabel }}</span>
+      </span>
+    }
   </a>
 </header>

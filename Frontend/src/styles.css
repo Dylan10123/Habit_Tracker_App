@@ -2,10 +2,51 @@
 
 @theme {
   --font-sans: 'Archivo', sans-serif;
+  --font-serif: 'Fraunces', serif;
   --font-script: 'Pinyon Script', cursive;
   --color-ivory: #faf8f3;
+  --color-surface: #fefdfb;
+  --color-sage: #7e8772;
   --color-forest: #424e3b;
+  --color-moss: #66765a;
+  --color-sage-light: #dce5d3;
   --color-bark: #33291d;
+}
+
+@theme static {
+  --motion-fast: 150ms;
+  --motion-hover: 300ms;
+  --motion-transition: 500ms;
+  --motion-reveal: 800ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-distance-sm: 4px;
+  --motion-distance-md: 6px;
+  --motion-distance-lg: 8px;
+}
+
+@custom-variant interact {
+  &:is(:focus-visible, :active) {
+    @slot;
+  }
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
+@utility motion-hover {
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: background-color, translate, scale, clip-path, opacity;
+    transition-duration: var(--motion-hover);
+    transition-timing-function: var(--motion-ease);
+  }
+}
+
+@utility focus-ring {
+  outline: 2px solid white;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--color-forest);
 }
 
 @utility page-grid {
@@ -29,5 +70,12 @@
   font-family: 'Archivo';
   src: url('/fonts/Archivo-VariableFont_wdth,wght.woff2');
   font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/Fraunces-Medium.woff2');
+  font-weight: 500;
   font-display: swap;
 }

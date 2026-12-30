@@ -1,3 +1,14 @@
+/* La navegación recibe la interacción y cada cabecera revela su propio color. */
+:host:has(.navigation .header-entry:is(:focus-visible, :active)) {
+  --entry-inset: 0%;
+}
+
+@media (hover: hover) {
+  :host:has(.navigation .header-entry:hover) {
+    --entry-inset: 0%;
+  }
+}
+
 /* Cada sección muestra solo la parte de su cabecera que cruza sus límites. */
 main > section {
   clip-path: inset(0);
@@ -7,8 +18,98 @@ main > section :focus-visible {
   scroll-margin-top: 10rem;
 }
 
-/* La foto recorre el 70% de la distancia que recorre el texto. */
+/* Solo recortamos el fondo para mantener estables el área de clic y el foco. */
+.experience-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: white linear-gradient(var(--color-sage-light) 0 0) left / var(--fill, 0%) 100%
+    no-repeat;
+  --depth: var(--tip, 0px);
+  --edge: calc(100% - var(--depth));
+  --nose: calc(100% - var(--depth) * 0.1);
+  clip-path: polygon(
+    0 0,
+    calc(var(--edge) - 0.5em) 0,
+    var(--edge) 2%,
+    calc(var(--edge) + 0.4em) 9%,
+    var(--nose) 41%,
+    100% 47%,
+    100% 53%,
+    var(--nose) 59%,
+    calc(var(--edge) + 0.4em) 91%,
+    var(--edge) 98%,
+    calc(var(--edge) - 0.5em) 100%,
+    0 100%
+  );
+}
+
+/* Dos curvas simétricas mantienen la punta suave durante todo el recorrido. */
+@supports (clip-path: shape(from 0 0, line to 100% 50%, close)) {
+  .experience-link::before {
+    --base: calc(100% - 1.75em - var(--depth) * 0.3);
+    --shoulder: calc(100% - 0.8em - var(--depth) * 0.55);
+    --bend: calc(22% + var(--depth) * 0.3);
+    clip-path: shape(
+      from 0 0,
+      hline to var(--base),
+      curve to 100% 50% with var(--shoulder) 0 / 100% var(--bend),
+      smooth to var(--base) 100% with var(--shoulder) 100%,
+      hline to 0,
+      close
+    );
+  }
+}
+
+.back-to-top {
+  right: max(0.5rem, env(safe-area-inset-right));
+  bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* En una sola columna, deja sitio para la indicación de la demo si cabe. */
+@media (width < 64rem) {
+  #demo {
+    scroll-margin-top: min(50svh, 26rem);
+  }
+}
+
+#demo progress {
+  appearance: none;
+  border: 0;
+}
+
+#demo progress::-webkit-progress-bar {
+  background-color: transparent;
+}
+
+#demo progress::-webkit-progress-value {
+  border-radius: 1rem;
+  background-color: currentColor;
+}
+
+#demo progress::-moz-progress-bar {
+  border-radius: 1rem;
+  background-color: currentColor;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  #demo progress::-webkit-progress-value {
+    transition: width var(--motion-transition) var(--motion-ease);
+  }
+
+  #demo progress::-moz-progress-bar {
+    transition: width var(--motion-transition) var(--motion-ease);
+  }
+
+  .experience-link::before {
+    transition-property: background-size, clip-path;
+    transition-duration: var(--motion-hover);
+    transition-timing-function: var(--motion-ease);
+  }
+
+  /* La foto recorre el 70% de la distancia que recorre el texto. */
   @supports (animation-timeline: view()) {
     .hero-forest {
       animation: forest-scroll linear both;

@@ -27,6 +27,8 @@ El frontend consume la [API REST del backend](../Backend/README.md) y ofrece una
 
 La interfaz busca una estética **calmada, minimalista y acogedora**, inspirada en la naturaleza. Modo claro únicamente (por ahora).
 
+La [guía de movimiento](MOTION.md) recoge los tiempos, los desplazamientos y los estados de interacción de los controles.
+
 ### Paleta
 
 | Rol                      | Color       |
@@ -40,8 +42,19 @@ La interfaz busca una estética **calmada, minimalista y acogedora**, inspirada 
 
 ### Tipografía
 
-- **Cuerpo e interfaz diaria:** una sans-serif sobria y legible, priorizando la calma.
-- **Momentos de marca** (login, registro, landing): un tratamiento tipográfico de dos fuentes (una script estilizada combinada con una condensada), reservado exclusivamente para estas pantallas de primera impresión. Dentro de la app, la tipografía se mantiene sobria.
+| Familia | Clase de Tailwind | Uso |
+| --- | --- | --- |
+| Archivo | `font-sans` | Interfaz, botones y texto general |
+| Pinyon Script | `font-script` | Detalles de marca en la landing |
+| Fraunces Medium | `font-serif font-medium` | Saludos y mensajes destacados del dashboard |
+
+Para registrar una fuente, guarda el archivo WOFF2 y su licencia en [public/fonts](public/fonts/). En [src/styles.css](src/styles.css), declara el archivo y su peso en `@font-face`. Usa el mismo nombre de familia en `@theme` para crear la utilidad de Tailwind. Por ejemplo, `--font-serif` define la familia que usa `font-serif`.
+
+El saludo del dashboard usa [Fraunces](https://fontsource.org/fonts/fraunces/use) en peso 500 y tamaño de 34 px con una base de 16 px.
+
+```html
+<h1 class="font-serif text-[2.125rem] leading-[1.18] font-medium text-bark">Buenas tardes</h1>
+```
 
 ## 🖼️ Secciones diseñadas
 

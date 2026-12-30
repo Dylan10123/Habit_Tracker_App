@@ -1,6 +1,10 @@
 <app-landing-header theme="navigation" />
 <main class="bg-ivory text-bark">
-  <section id="inicio" class="relative isolate overflow-hidden bg-bark text-white">
+  <section
+    #hero
+    id="inicio"
+    class="relative isolate overflow-hidden bg-bark text-white"
+  >
     <img
       src="/images/HERO-bg.webp"
       alt=""
@@ -27,14 +31,19 @@
         <p
           class="mt-8 max-w-[48ch] text-lg leading-relaxed text-pretty drop-shadow-md lg:text-xl 2xl:mt-12 2xl:text-[1.35rem]"
         >
-          Un espacio tranquilo donde tus pequeños gestos diarios echan raíces y, con el tiempo,
-          florecen.
+          Un espacio tranquilo donde tus pequeños gestos diarios echan raíces y,
+          con el tiempo, florecen.
         </p>
         <a
           href="#demo"
-          class="mt-8 inline-flex items-center gap-4 rounded-full bg-white px-8 py-4 font-medium text-bark transition-colors hover:bg-olive-100 lg:text-lg 2xl:mt-12 2xl:px-10 2xl:py-5"
+          class="experience-link group relative isolate mt-8 inline-flex items-center gap-4 rounded-full px-8 py-4 font-medium text-bark interact:[--fill:100%] interact:[--tip:1.75em] focus-visible:focus-ring lg:text-lg 2xl:mt-12 2xl:px-10 2xl:py-5"
         >
-          Iniciar la experiencia <span aria-hidden="true">→</span>
+          Iniciar la experiencia
+          <svg
+            lucideArrowRight
+            aria-hidden="true"
+            class="motion-hover group-interact:opacity-0"
+          ></svg>
         </a>
       </div>
     </div>
@@ -43,28 +52,31 @@
   <section id="metodo">
     <app-landing-header theme="light" />
     <div class="page-grid gap-y-10 pt-56 pb-20 md:pt-44 lg:pb-32">
-      <h2 class="col-span-full text-4xl font-semibold tracking-tight text-forest lg:text-6xl">
-        Así funciona <span class="font-script text-[1.35em] font-normal">Brota</span>
+      <h2
+        class="col-span-full text-4xl font-semibold tracking-tight text-forest lg:text-6xl"
+      >
+        Así funciona
+        <span class="font-script text-[1.35em] font-normal">Brota</span>
       </h2>
       <article class="col-span-4 border-t border-forest/30 pt-6">
         <h3 class="text-2xl font-semibold">Elige un hábito</h3>
-        <p class="mt-3 max-w-sm text-lg leading-relaxed">
-          Empieza con algo concreto, como leer diez minutos cada noche. Elige un objetivo diario o
-          semanal.
+        <p class="mt-3 max-w-sm text-lg leading-relaxed max-md:mr-10">
+          Empieza con algo concreto, como leer diez minutos cada noche. Elige un
+          objetivo diario o semanal.
         </p>
       </article>
       <article class="col-span-4 border-t border-forest/30 pt-6">
         <h3 class="text-2xl font-semibold">Marca lo que has hecho</h3>
-        <p class="mt-3 max-w-sm text-lg leading-relaxed">
-          Cuando cierres el libro, marca la lectura en tu lista de hoy. Con un toque queda
-          registrada.
+        <p class="mt-3 max-w-sm text-lg leading-relaxed max-md:mr-10">
+          Cuando cierres el libro, marca la lectura en tu lista de hoy. Con un
+          toque queda registrada.
         </p>
       </article>
       <article class="col-span-4 border-t border-forest/30 pt-6">
         <h3 class="text-2xl font-semibold">Sigue tu racha</h3>
-        <p class="mt-3 max-w-sm text-lg leading-relaxed">
-          Consulta cuántos días seguidos has leído y vuelve a tu historial para ver cómo cambia tu
-          rutina.
+        <p class="mt-3 mr-10 max-w-sm text-lg leading-relaxed md:mr-8">
+          Consulta cuántos días seguidos has leído y vuelve a tu historial para
+          ver cómo cambia tu rutina.
         </p>
       </article>
     </div>
@@ -72,54 +84,50 @@
 
   <section id="progreso" class="min-h-svh bg-forest text-ivory">
     <app-landing-header theme="forest" />
-    <div class="page-grid items-center gap-y-12 pt-56 pb-20 md:pt-44 lg:pb-32">
+    <div class="page-grid items-center gap-y-6 pt-56 pb-20 md:gap-y-12 md:pt-44 lg:pb-32">
       <div class="col-span-full lg:col-span-5">
         <h2 class="text-4xl font-semibold tracking-tight lg:text-6xl">
           Tu progreso,
-          <span class="mt-2 block font-script text-[1.35em] font-normal">de un vistazo</span>
+          <span class="mt-2 block font-script text-[1.35em] font-normal"
+            >de un vistazo</span
+          >
         </h2>
-        <p class="mt-6 max-w-md text-lg leading-relaxed">
-          Llevas seis días leyendo. Prueba a marcar la lectura de hoy en esta demo y verás cómo
-          crece tu racha.
+        <p class="mt-4 max-w-md text-lg leading-relaxed text-pretty md:mt-6">
+          Prueba la demo. Marca «Leer 20 páginas» y verás florecer tu racha
+          al llegar a 31 días.
         </p>
       </div>
       <div
         id="demo"
-        class="col-span-full scroll-mt-56 md:scroll-mt-44 rounded-3xl bg-ivory p-6 text-bark shadow-xl sm:p-10 lg:col-span-6 lg:col-start-7"
+        class="col-span-full rounded-3xl bg-ivory p-4 text-bark shadow-xl sm:p-6 lg:col-span-6 lg:col-start-7 lg:scroll-mt-44 2xl:p-8"
       >
-        <div class="flex items-center justify-between gap-3">
-          <h3 class="text-2xl font-semibold">Hábitos de hoy</h3>
-          <span aria-live="polite" class="text-forest"
-            >{{ completed() }} de {{ habits().length }}</span
-          >
+        <div class="rounded-2xl border border-[#e6dfd0] bg-surface p-4 sm:px-5">
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="font-medium">Hoy</span>
+            <span aria-live="polite" aria-atomic="true" class="text-sm text-forest tabular-nums">
+              {{ completed() }} de {{ habits().length }} completados
+            </span>
+          </div>
+          <progress
+            class="mt-3 block h-1.5 w-full overflow-hidden rounded-full bg-[#eef0ea] text-sage"
+            [value]="completed()"
+            [max]="habits().length"
+            aria-label="Hábitos completados"
+          ></progress>
         </div>
-        <progress
-          class="my-6 block h-2 w-full overflow-hidden rounded-full accent-forest"
-          [value]="completed()"
-          [max]="habits().length"
-          aria-label="Hábitos completados"
-        ></progress>
-        <ul class="divide-y divide-forest/15">
+        <h3 class="mt-6 mb-3 text-xs font-medium tracking-[0.14em] text-forest uppercase">
+          Hábitos de hoy
+        </h3>
+        <ul class="grid gap-3">
           @for (habit of habits(); track habit.name) {
             <li>
-              <label class="flex cursor-pointer items-center justify-between gap-4 py-4">
-                <span>
-                  <span class="block text-lg font-medium">{{ habit.name }}</span>
-                  <span class="mt-1 flex items-center gap-2 text-sm text-forest">
-                    <span
-                      aria-hidden="true"
-                      class="size-3 rounded-tl-full rounded-br-full bg-olive-500"
-                    ></span>
-                    {{ habit.streak + (habit.done ? 1 : 0) }} días de racha
-                  </span>
-                </span>
-                <input
-                  type="checkbox"
-                  class="size-6 cursor-pointer accent-forest"
-                  [checked]="habit.done"
-                  (change)="toggleHabit(habit.name)"
-                />
-              </label>
+              <app-habit-card
+                [name]="habit.name"
+                [category]="habit.category"
+                [days]="habit.previousDays + (habit.done ? 1 : 0)"
+                [done]="habit.done"
+                (doneChange)="setHabitDone(habit.name, $event)"
+              />
             </li>
           }
         </ul>
@@ -130,8 +138,18 @@
 <footer class="bg-ivory text-forest">
   <div class="page-grid items-center py-8">
     <span class="col-span-2 font-bold tracking-widest">BROTA</span>
-    <a href="#inicio" class="col-span-2 justify-self-end hover:underline md:col-start-11"
-      >Volver arriba ↑</a
+    <a
+      href="#inicio"
+      inert
+      [attr.inert]="showBackToTop() ? null : ''"
+      class="back-to-top group motion-hover fixed z-20 grid size-11 place-items-center rounded-tl-[100%] rounded-br-[14%] border border-ivory/70 bg-moss pt-2.5 pl-2.5 text-ivory shadow-md interact:bg-forest focus-visible:focus-ring inert:opacity-0 motion-safe:inert:translate-y-(--motion-distance-lg) sm:size-12 md:size-16 md:pt-3 md:pl-3"
     >
+      <span class="sr-only">Volver arriba</span>
+      <svg
+        lucideArrowUp
+        aria-hidden="true"
+        class="motion-hover motion-safe:group-interact:-translate-y-(--motion-distance-sm) md:size-6"
+      ></svg>
+    </a>
   </div>
 </footer>

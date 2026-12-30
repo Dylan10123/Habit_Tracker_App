@@ -1,0 +1,68 @@
+.habit-card {
+  background-color: var(--color-surface);
+  border-color: #e6dfd0;
+}
+
+.habit-card.flowering {
+  background-color: #f5f7f1;
+  border-color: #a6b097;
+}
+
+.category {
+  background-color: #d3d8c8;
+  color: var(--color-forest);
+}
+
+.category[data-category='Cuerpo'] {
+  background-color: #e7dbc8;
+  color: #5c4630;
+}
+
+.category[data-category='Reflexión'] {
+  background-color: #e0e5d7;
+}
+
+.check {
+  border-color: #d3d8c8;
+  background-color: var(--color-surface);
+}
+
+.check svg {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+}
+
+.habit-name {
+  background: linear-gradient(currentColor 0 0) left center / 0% 1.5px no-repeat;
+}
+
+input:checked ~ .check {
+  border-color: var(--color-sage);
+  background-color: var(--color-sage);
+}
+
+input:checked ~ .check svg {
+  stroke-dashoffset: 0;
+}
+
+input:checked ~ span .habit-name {
+  color: #746f65;
+  background-size: 100% 1.5px;
+}
+
+@media (hover: hover) {
+  .habit-card:hover .check {
+    border-color: var(--color-moss);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .habit-card,
+  .check,
+  .check svg,
+  .habit-name {
+    transition-property: background-color, border-color, stroke-dashoffset, color, background-size;
+    transition-duration: var(--motion-hover);
+    transition-timing-function: var(--motion-ease);
+  }
+}

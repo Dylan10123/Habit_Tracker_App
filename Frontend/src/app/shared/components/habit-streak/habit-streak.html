@@ -1,0 +1,32 @@
+<span class="growth" aria-hidden="true">
+  @for (milestone of milestones.leaves; track milestone) {
+    <span class="bud" [class.active]="days() >= milestone">
+      <img src="/images/rachas/hoja-inactiva.svg" alt="" />
+      <img src="/images/rachas/hoja-activa.svg" alt="" />
+    </span>
+  }
+  <svg
+    class="flower"
+    [class.active]="days() >= milestones.flower"
+    viewBox="0 0 20 20"
+    width="20"
+    height="20"
+  >
+    <!-- El mismo pétalo de flor-abierta.svg, ordenado por parejas desde arriba. -->
+    @for (angle of [0, 72, -72, 144, -144]; track angle) {
+      <g [attr.transform]="'translate(10 10) rotate(' + angle + ')'">
+        <path
+          class="petal"
+          d="M-4.8 0A4.8 4.8 0 0 1 0 -4.8A4.8 4.8 0 0 1 4.8 0A4.8 4.8 0 0 1 0 4.8H-4.8Z"
+        />
+      </g>
+    }
+    <circle cx="10" cy="10" r="2.9" fill="#eef0ea" stroke="var(--color-surface)" />
+    <circle class="pollen" cx="10" cy="10" r="2.4" fill="#e0a458" />
+  </svg>
+</span>
+<span class="text-sm whitespace-nowrap text-forest">
+  <strong class="font-semibold tabular-nums">{{ days() }}</strong>
+  {{ days() === 1 ? 'día' : 'días' }}
+  <span class="sr-only">de racha{{ days() >= milestones.flower ? ', en flor' : '' }}</span>
+</span>
