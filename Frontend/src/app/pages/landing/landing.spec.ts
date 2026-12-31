@@ -57,6 +57,68 @@ describe('Landing', () => {
     }
   });
 
+  it('keeps a personal habit independent of examples with the same name', async () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const demo = root.querySelector<HTMLElement>('#demo')!;
+    const progress = demo.querySelector('progress')!;
+    const trigger = root.querySelector<HTMLButtonElement>('#semilla button[aria-haspopup]')!;
+    const dialog = root.querySelector('dialog')!;
+    const field = dialog.querySelector('input')!;
+    const submit = dialog.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+    // jsdom no implementa los diálogos nativos ni el desplazamiento.
+    dialog.showModal = vi.fn();
+    dialog.close = vi.fn();
+    demo.scrollIntoView = vi.fn();
+
+    const typeName = (name: string) => {
+      field.value = name;
+      field.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+    };
+    const save = async () => {
+      dialog.querySelector('form')!.dispatchEvent(new Event('submit'));
+      await fixture.whenStable();
+    };
+
+    trigger.click();
+    fixture.detectChanges();
+    expect(dialog.showModal).toHaveBeenCalledOnce();
+    typeName('   ');
+    expect(submit.disabled).toBe(true);
+    typeName('  Leer 20 páginas  ');
+    expect(submit.disabled).toBe(false);
+    await save();
+
+    expect(progress.max).toBe(4);
+    expect(progress.value).toBe(1);
+    expect(demo.scrollIntoView).toHaveBeenCalledOnce();
+    const personal = demo.querySelector('label')!;
+    expect(personal.querySelector('strong')?.textContent).toBe('0');
+    expect(personal.querySelector('input')).toBe(document.activeElement);
+    personal.click();
+    fixture.detectChanges();
+    expect(progress.value).toBe(2);
+    expect(personal.querySelector('strong')?.textContent).toBe('1');
+    expect(demo.querySelectorAll('strong')[2].textContent).toBe('30');
+
+    trigger.click();
+    fixture.detectChanges();
+    expect(field.value).toBe('Leer 20 páginas');
+    typeName('Leer antes de dormir');
+    await save();
+    expect(progress.max).toBe(4);
+    expect(personal.textContent).toContain('Leer antes de dormir');
+    expect(personal.querySelector('input')?.checked).toBe(true);
+
+    trigger.click();
+    dialog.querySelector<HTMLButtonElement>('form button[type="button"]')!.click();
+    fixture.detectChanges();
+    expect(progress.max).toBe(3);
+    expect(progress.value).toBe(1);
+    expect(trigger.textContent).toContain('Crear mi primer hábito');
+  });
+
   it('only enables the return link when the hero is out of view', () => {
     const root = fixture.nativeElement as HTMLElement;
     const link = root.querySelector<HTMLAnchorElement>('footer a[href="#inicio"]')!;

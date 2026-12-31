@@ -17,7 +17,7 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render the landing title and its three actions at /', async () => {
+  it('should render the landing title, demo links and first habit action at /', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     await TestBed.inject(Router).navigateByUrl('/');
@@ -31,6 +31,9 @@ describe('App', () => {
     expect(demoLinks).toHaveLength(2);
     expect(demoLinks[0].textContent).toContain('Entrar');
     expect(demoLinks[1].textContent).toContain('Iniciar la experiencia');
+    expect(
+      compiled.querySelector('#semilla button[aria-haspopup="dialog"]')?.textContent,
+    ).toContain('Crear mi primer hábito');
     const backToTop = compiled.querySelector('footer a[href="#inicio"]');
     expect(backToTop?.textContent).toContain('Volver arriba');
     expect(backToTop?.hasAttribute('inert')).toBe(true);

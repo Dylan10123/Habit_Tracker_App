@@ -20,12 +20,13 @@ Los valores compartidos se definen en [src/styles.css](src/styles.css).
 
 ## Botones de la landing
 
-Los tres gestos duran 300 ms. Cuando coincidan dos efectos, empieza ambos a la vez.
+Las transiciones de los botones duran 300 ms. Cuando coincidan dos efectos, empieza ambos a la vez.
 
 | Control                | Al interactuar                                                                                                                            | Con movimiento reducido                                          |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | Entrar                 | El relleno avanza de izquierda a derecha. El texto cambia de color justo donde pasa el relleno, conservando el contraste de cada sección. | El relleno y el contraste cambian al instante.                   |
 | Iniciar la experiencia | El verde salvia avanza de izquierda a derecha mientras el icono se desvanece y el extremo derecho forma una punta redondeada.             | La punta y el relleno aparecen al instante y el icono se oculta. |
+| Crear mi primer hábito | Comparte el gesto de «Iniciar la experiencia» con un relleno de verde bosque a verde musgo. Al editar se conserva el gesto.               | La punta y el relleno aparecen al instante y el icono se oculta. |
 | Volver arriba          | La flecha sube 4 px y el fondo de la hoja pasa de verde musgo a verde bosque.                                                             | El fondo cambia al instante y la flecha permanece quieta.        |
 
 «Volver arriba» se muestra en la esquina inferior derecha al salir la portada de la vista. Aparece con un fundido y sube 8 px. Cuando la portada vuelve a entrar, se invierte el gesto y el enlace deja de recibir clics y foco. Con movimiento reducido aparece y desaparece al instante.
@@ -62,6 +63,12 @@ La [flor](src/app/shared/components/habit-streak/habit-streak.html) conserva los
 Al volver a 30 días, los pétalos se cierran juntos en 500 ms desde su posición actual. El verde de la tarjeta indica una racha en flor, independientemente de si se ha completado el hábito de hoy.
 
 Con movimiento reducido, la tarjeta y la barra muestran el resultado al instante.
+
+## Todo empieza con una semilla
+
+En el [cierre de la landing](src/app/pages/landing/landing.html), la [fotografía de musgo](public/images/musgo-bg.webp) permanece quieta dentro de la sección. En móvil se refleja en horizontal para dejar las gotas a la derecha del texto y el botón. El encuadre cambia con el ancho de la pantalla, sin animación.
+
+El [formulario del primer hábito](src/app/pages/landing/demo-habit-dialog/demo-habit-dialog.html) aparece con un fundido de 300 ms y sube 6 px. Al guardar, la página vuelve a la demo y el foco pasa a la casilla del hábito personal. Con movimiento reducido ambos cambios son inmediatos.
 
 ## Comprobación antes de publicar
 

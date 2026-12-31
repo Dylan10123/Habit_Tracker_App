@@ -1,6 +1,6 @@
 @if (theme() !== 'navigation') {
   <div
-    class="absolute inset-x-0 top-0 -z-10 h-60 backdrop-blur-md mask-b-from-[8rem] md:h-48 md:mask-b-from-[5rem]"
+    class="absolute inset-x-0 top-0 -z-10 h-60 max-h-(--header-shade-height) backdrop-blur-md mask-b-from-[8rem] md:h-48 md:mask-b-from-[5rem]"
     [class]="{
       'bg-black/35': theme() === 'hero',
       'bg-ivory/90': theme() === 'light',

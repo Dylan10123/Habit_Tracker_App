@@ -93,12 +93,22 @@
           >
         </h2>
         <p class="mt-4 max-w-md text-lg leading-relaxed text-pretty md:mt-6">
-          Prueba la demo. Marca «Leer 20 páginas» y verás florecer tu racha
-          al llegar a 31 días.
+          @if (personalHabit(); as habit) {
+            @if (habit.done) {
+              Ya tienes tu primera hoja. Cada día que repitas tu hábito, tu racha crecerá.
+            } @else {
+              Tu hábito ya está en la demo. Márcalo para ver brotar tu primera hoja.
+            }
+          } @else {
+            Prueba la demo. Marca «Leer 20 páginas» y verás florecer tu racha
+            al llegar a 31 días.
+          }
         </p>
       </div>
       <div
+        #demo
         id="demo"
+        [class.has-personal-habit]="personalHabit()"
         class="col-span-full rounded-3xl bg-ivory p-4 text-bark shadow-xl sm:p-6 lg:col-span-6 lg:col-start-7 lg:scroll-mt-44 2xl:p-8"
       >
         <div class="rounded-2xl border border-[#e6dfd0] bg-surface p-4 sm:px-5">
@@ -119,20 +129,70 @@
           Hábitos de hoy
         </h3>
         <ul class="grid gap-3">
-          @for (habit of habits(); track habit.name) {
+          @for (habit of habits(); track habit.id) {
             <li>
               <app-habit-card
                 [name]="habit.name"
                 [category]="habit.category"
                 [days]="habit.previousDays + (habit.done ? 1 : 0)"
                 [done]="habit.done"
-                (doneChange)="setHabitDone(habit.name, $event)"
+                (doneChange)="setHabitDone(habit.id, $event)"
               />
             </li>
           }
         </ul>
       </div>
     </div>
+  </section>
+
+  <section
+    id="semilla"
+    aria-labelledby="seed-title"
+    class="relative isolate grid min-h-[calc(100svh-5.5rem)] content-center"
+  >
+    <app-landing-header theme="light" class="[--header-shade-height:10rem]" />
+    <img
+      src="/images/musgo-bg.webp"
+      width="1672"
+      height="941"
+      alt=""
+      loading="lazy"
+      class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[min(55%,100vw)] w-full mask-t-from-[74%] object-cover object-[30%_bottom] max-[22rem]:object-[40%_bottom] max-md:-scale-x-100 md:h-[min(100%,79vw)] md:object-[center_62%]"
+    />
+    <div class="page-grid pt-48 pb-[clamp(6rem,50svh_-_15rem,10rem)] md:pt-44 md:pb-[clamp(7rem,10vw,11rem)]">
+      <div class="col-span-full flex flex-col items-start text-left md:items-center md:text-center">
+        <h2
+          id="seed-title"
+          class="text-[clamp(2rem,10vw,2.875rem)] leading-none font-semibold tracking-tight text-[#2c3b28] md:text-[clamp(2.875rem,min(6vw,8.5svh),5rem)]"
+        >
+          Todo empieza
+          <span class="mt-1 block font-script text-[1.38em] font-normal tracking-normal text-forest">
+            con una semilla.
+          </span>
+        </h2>
+        <p class="mt-4 max-w-[14em] text-balance min-[23rem]:text-lg min-[23rem]:leading-relaxed md:max-w-lg lg:text-xl">
+          Elige algo pequeño que te apetezca repetir mañana.
+        </p>
+        <button
+          type="button"
+          class="experience-link group relative isolate mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-4 font-medium text-ivory max-[22rem]:px-4 md:gap-4 md:px-8 interact:[--fill:100%] interact:[--tip:1.75em] focus-visible:focus-ring lg:text-lg"
+          aria-haspopup="dialog"
+          (click)="habitDialog.open()"
+        >
+          {{ personalHabit() ? 'Editar mi hábito' : 'Crear mi primer hábito' }}
+          <svg
+            lucideArrowRight
+            aria-hidden="true"
+            class="motion-hover group-interact:opacity-0"
+          ></svg>
+        </button>
+      </div>
+    </div>
+    <app-demo-habit-dialog
+      #habitDialog
+      [habitName]="personalHabit()?.name ?? ''"
+      (habitChange)="setPersonalHabit($event)"
+    />
   </section>
 </main>
 <footer class="bg-ivory text-forest">
