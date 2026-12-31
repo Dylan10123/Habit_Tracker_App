@@ -48,11 +48,10 @@ main > section :focus-visible {
   }
 }
 
-/* El recorte deja fuera las gotas de la izquierda cuando la pantalla se ensancha. */
-@media (width < 48rem) and (aspect-ratio >= 2/3) {
-  #semilla > img {
-    height: 82vw;
-    object-position: 40% bottom;
+/* En móviles menos alargados, las gotas pasan a la derecha del título. */
+@media (width < 48rem) and (aspect-ratio >= 9/19) {
+  .seed-moss {
+    object-position: 43% bottom;
   }
 }
 
@@ -166,17 +165,32 @@ main > section :focus-visible {
     transition-timing-function: var(--motion-ease);
   }
 
-  /* La foto recorre el 70% de la distancia que recorre el texto. */
-  @supports (animation-timeline: view()) {
-    .hero-forest {
-      animation: forest-scroll linear both;
+  /* Ambas fotos recorren el 70% de la distancia del texto. */
+  @supports (animation-timeline: view()) and (animation-range: exit-crossing) {
+    .hero-forest,
+    .seed-moss {
+      --parallax-distance: 30%;
+      animation: photo-scroll linear both;
       animation-timeline: view();
-      animation-range: exit 0% exit 100%;
     }
 
-    @keyframes forest-scroll {
+    .hero-forest {
+      --parallax-end: var(--parallax-distance);
+      animation-range: exit-crossing;
+    }
+
+    /* El musgo empieza fuera de la vista y llega al pie sin dejar un hueco. */
+    .seed-moss {
+      --parallax-start: calc(-1.5 * var(--parallax-distance));
+      animation-range: entry-crossing -50% entry-crossing 100%;
+    }
+
+    @keyframes photo-scroll {
+      from {
+        transform: translateY(var(--parallax-start, 0%));
+      }
       to {
-        transform: translateY(30%);
+        transform: translateY(var(--parallax-end, 0%));
       }
     }
   }

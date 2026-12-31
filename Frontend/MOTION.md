@@ -16,7 +16,8 @@ Los valores compartidos se definen en [src/styles.css](src/styles.css).
 - Usa `--motion-ease` para que el gesto arranque con agilidad y se frene suavemente. Su curva es `cubic-bezier(0.22, 1, 0.36, 1)`.
 - Elige `--motion-distance-sm` (4 px), `--motion-distance-md` (6 px) o `--motion-distance-lg` (8 px) según el espacio disponible. Reserva 8 px para elementos con margen suficiente.
 - Aplica la transición en reposo para que también se anime la salida. Si el puntero cambia de dirección a mitad del gesto, el elemento debe volver desde donde esté.
-- El paralaje del bosque sigue el desplazamiento de la página de forma lineal. Su duración depende del recorrido del usuario.
+- El bosque y el musgo comparten la animación `photo-scroll`. Durante el paralaje, por cada 100 px que sube el texto, la foto sube 70 px. Con movimiento reducido o sin soporte para las animaciones vinculadas al desplazamiento, las fotos acompañan al texto.
+- En la portada, `overflow-clip` recorta la imagen y permite que `view()` siga el desplazamiento de la página. El rango `exit-crossing` activa el paralaje desde el primer píxel, incluso si la portada es más alta que la ventana.
 
 ## Botones de la landing
 
@@ -66,13 +67,15 @@ Con movimiento reducido, la tarjeta y la barra muestran el resultado al instante
 
 ## Todo empieza con una semilla
 
-En el [cierre de la landing](src/app/pages/landing/landing.html), la [fotografía de musgo](public/images/musgo-bg.webp) permanece quieta dentro de la sección. En móvil se refleja en horizontal para dejar las gotas a la derecha del texto y el botón. El encuadre cambia con el ancho de la pantalla, sin animación.
+En el [cierre de la landing](src/app/pages/landing/landing.html), la [fotografía de musgo](public/images/musgo-bg.webp) se mueve al entrar en pantalla. El rango `entry-crossing` se adelanta media altura de la foto para que ya se mueva a la velocidad del bosque cuando asome. Recupera su encuadre original cuando el borde inferior llega a la ventana. En móvil se refleja en horizontal para dejar las gotas a la derecha del texto y el botón.
 
 El [formulario del primer hábito](src/app/pages/landing/demo-habit-dialog/demo-habit-dialog.html) aparece con un fundido de 300 ms y sube 6 px. Al guardar, la página vuelve a la demo y el foco pasa a la casilla del hábito personal. Con movimiento reducido ambos cambios son inmediatos.
 
 ## Comprobación antes de publicar
 
 - Pasa el puntero por cada control y retíralo a mitad de la transición. Comprueba que el texto y los controles vecinos permanecen fijos.
+- Prueba la portada con el móvil en ambas orientaciones. Al bajar, comprueba que el bosque se mueve más despacio que el texto desde el inicio y recupera su posición al volver arriba.
+- Baja hasta «Todo empieza con una semilla» y vuelve a subir. Comprueba que las gotas dejan libre el título, que el musgo llega hasta el pie de página y que el fondo sigue el recorrido en ambos sentidos.
 - Desplázate hasta «Método» y vuelve al inicio. Comprueba que la hoja aparece al salir la portada, deja libres las casillas de hábitos y queda fuera del recorrido de Tab cuando está oculta.
 - Recorre los enlaces con Tab y Mayús + Tab. Comprueba el foco de «Entrar» sobre la foto, el fondo marfil y el verde, también al cruzar el límite entre secciones.
 - Activa los enlaces con Intro y con un toque en móvil. Comprueba los destinos y que ningún efecto quede activo al soltar.
