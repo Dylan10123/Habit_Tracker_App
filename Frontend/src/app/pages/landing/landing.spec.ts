@@ -6,11 +6,24 @@ describe('Landing', () => {
   let component: Landing;
   let fixture: ComponentFixture<Landing>;
   let onIntersection: (entries: { isIntersecting: boolean }[]) => void;
+  let onResize: (entries: { target: Element; contentRect: { height: number } }[]) => void;
   const observe = vi.fn();
   const disconnect = vi.fn();
+  const measure = vi.fn();
+  const stopMeasuring = vi.fn();
 
   beforeEach(async () => {
     vi.clearAllMocks();
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: typeof onResize) {
+          onResize = callback;
+        }
+        observe = measure;
+        disconnect = stopMeasuring;
+      },
+    );
     vi.stubGlobal(
       'IntersectionObserver',
       class {
@@ -32,11 +45,116 @@ describe('Landing', () => {
   });
 
   afterEach(() => {
+    vi.restoreAllMocks();
     vi.unstubAllGlobals();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('updates the scroll range when the demo grows or the viewport changes', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const panels = root.querySelectorAll('main > section .panel');
+    expect(panels).toHaveLength(4);
+    for (const panel of panels) expect(measure).toHaveBeenCalledWith(panel);
+
+    const demo = root.querySelector<HTMLElement>('#demo')!;
+    const target = demo.querySelector('.panel')!;
+    for (const height of [844, 940.5, 720]) {
+      onResize([{ target, contentRect: { height } }]);
+      expect(demo.style.getPropertyValue('--panel-height')).toBe(`${height}px`);
+    }
+
+    fixture.destroy();
+    expect(stopMeasuring).toHaveBeenCalledOnce();
+  });
+
+  it('reveals a keyboard control when a later section covers it', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const section = root.querySelector<HTMLElement>('#progreso')!;
+    const input = section.querySelector('input')!;
+    const scroll = vi.spyOn(window, 'scrollBy').mockImplementation(() => {});
+    vi.spyOn(input, 'matches').mockReturnValue(true);
+    vi.spyOn(input.closest('label')!, 'getBoundingClientRect').mockReturnValue(
+      new DOMRect(0, 250, 300, 80),
+    );
+    const frame = vi.spyOn(section, 'getBoundingClientRect');
+    frame.mockReturnValue(new DOMRect(0, -600, 390, 750));
+    input.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    expect(scroll).toHaveBeenCalledWith({ top: -600, behavior: 'instant' });
+
+    frame.mockReturnValue(new DOMRect(0, 0, 390, 750));
+    input.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    expect(scroll).toHaveBeenCalledOnce();
+  });
+
+  it('offers one mobile menu and restores focus to its button on Escape', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[aria-controls="mobile-navigation"]');
+    expect(buttons).toHaveLength(1);
+    const button = buttons[0];
+    const menu = root.querySelector<HTMLElement>('#mobile-navigation')!;
+    expect(menu.inert).toBe(true);
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+
+    button.click();
+    fixture.detectChanges();
+    expect(menu.inert).toBe(false);
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    menu.querySelector('a')!.focus();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    fixture.detectChanges();
+    expect(menu.inert).toBe(true);
+    expect(document.activeElement).toBe(button);
+  });
+
+  it('closes the mobile menu on navigation, outside interaction, scroll or resize', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const button = root.querySelector<HTMLButtonElement>('header.navigation button')!;
+    const menu = root.querySelector<HTMLElement>('#mobile-navigation')!;
+    const link = menu.querySelector('a')!;
+    link.addEventListener('click', (event) => event.preventDefault());
+    for (const dismiss of [
+      () => button.click(),
+      () => link.click(),
+      () => root.dispatchEvent(new Event('pointerdown', { bubbles: true })),
+      () => root.querySelector<HTMLAnchorElement>('.navigation .header-entry')!.focus(),
+      () => window.dispatchEvent(new Event('scroll')),
+      () => window.dispatchEvent(new Event('resize')),
+    ]) {
+      button.click();
+      fixture.detectChanges();
+      expect(menu.inert).toBe(false);
+      dismiss();
+      fixture.detectChanges();
+      expect(menu.inert).toBe(true);
+    }
+  });
+
+  it('keeps the footer destinations in sync with the header and skips empty profile links', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const destinations = (selector: string) =>
+      Array.from(root.querySelectorAll<HTMLAnchorElement>(selector), (link) => link.hash);
+
+    const links = destinations('header.navigation > nav a');
+    expect(destinations('#mobile-navigation a')).toEqual(links);
+    expect(destinations('footer nav a')).toEqual([
+      ...links,
+      ...destinations('header.navigation .header-entry'),
+    ]);
+    const profiles = root.querySelectorAll<HTMLAnchorElement>('footer section a');
+    expect(profiles).toHaveLength(3);
+    for (const profile of profiles) {
+      expect(profile.querySelector('svg[aria-hidden="true"]')).toBeTruthy();
+      if (profile.getAttribute('aria-disabled') === 'true') {
+        expect(profile.hasAttribute('href')).toBe(false);
+        profile.focus();
+        expect(document.activeElement).not.toBe(profile);
+      } else {
+        expect(profile.getAttribute('href')).toBeTruthy();
+      }
+    }
   });
 
   it('reverses the reading milestone and progress without accumulating extra days', () => {

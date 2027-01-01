@@ -16,8 +16,16 @@ Los valores compartidos se definen en [src/styles.css](src/styles.css).
 - Usa `--motion-ease` para que el gesto arranque con agilidad y se frene suavemente. Su curva es `cubic-bezier(0.22, 1, 0.36, 1)`.
 - Elige `--motion-distance-sm` (4 px), `--motion-distance-md` (6 px) o `--motion-distance-lg` (8 px) según el espacio disponible. Reserva 8 px para elementos con margen suficiente.
 - Aplica la transición en reposo para que también se anime la salida. Si el puntero cambia de dirección a mitad del gesto, el elemento debe volver desde donde esté.
-- El bosque y el musgo comparten la animación `photo-scroll`. Durante el paralaje, por cada 100 px que sube el texto, la foto sube 70 px. Con movimiento reducido o sin soporte para las animaciones vinculadas al desplazamiento, las fotos acompañan al texto.
-- En la portada, `overflow-clip` recorta la imagen y permite que `view()` siga el desplazamiento de la página. El rango `exit-crossing` activa el paralaje desde el primer píxel, incluso si la portada es más alta que la ventana.
+
+## Desplazamiento entre secciones
+
+Cada [sección de la landing](src/app/pages/landing/landing.html) ocupa como mínimo el alto visible de la ventana. En pantallas de menos de 48 rem de ancho o de menos de 32 rem de alto, el texto y las secciones avanzan juntos, incluido el pie. Así se mantiene el desplazamiento continuo al girar el móvil.
+
+En ventanas más amplias, el contenido se queda fijo mientras la sección siguiente sube por delante. Al subir se invierte el recorrido. Si un panel es más alto que la ventana, se recorre primero el contenido que falta. El pie comparte la última vista con la foto del musgo.
+
+Un `ResizeObserver` actualiza la altura al girar el dispositivo o añadir un hábito. Los destinos de los enlaces permanecen en el flujo de la página. Al retroceder con el teclado, el control que recibe el foco debe quedar a la vista.
+
+El bosque y el musgo comparten la animación `photo-scroll`. Con desplazamiento continuo, las fotos suben 70 px por cada 100 px que avanza el texto. Con secciones superpuestas, el título de la portada se queda quieto y el bosque sube 30 px por cada 100 px que avanza «Método». Sin soporte para las animaciones vinculadas al desplazamiento, cada foto mantiene su posición en el panel. Con movimiento reducido, el desplazamiento es continuo y las fotos permanecen en su sitio.
 
 ## Botones de la landing
 
@@ -31,6 +39,8 @@ Las transiciones de los botones duran 300 ms. Cuando coincidan dos efectos, empi
 | Volver arriba          | La flecha sube 4 px y el fondo de la hoja pasa de verde musgo a verde bosque.                                                             | El fondo cambia al instante y la flecha permanece quieta.        |
 
 «Volver arriba» se muestra en la esquina inferior derecha al salir la portada de la vista. Aparece con un fundido y sube 8 px. Cuando la portada vuelve a entrar, se invierte el gesto y el enlace deja de recibir clics y foco. Con movimiento reducido aparece y desaparece al instante.
+
+En móvil, la hoja se detiene junto a los iconos de redes al llegar al pie de página. Así deja libre la última letra de «BROTA». Al subir vuelve a acompañar el desplazamiento.
 
 ## Cómo aplicar el patrón
 
@@ -53,6 +63,8 @@ En «Iniciar la experiencia» el [fondo del enlace](src/app/pages/landing/landin
 
 En la [cabecera](src/app/pages/landing/header/landing-header.html), la navegación transparente es la única capa interactiva. La landing usa `:has()` para comunicar su estado mediante `--entry-inset` a las copias visuales de cada sección. Mantén esas copias inertes y fuera del árbol de accesibilidad.
 
+Por debajo de 48 rem de ancho, el logo, «Entrar» y el botón de menú comparten una fila. El menú de «Método» y «Vista previa» aparece con un fundido de 300 ms y baja 6 px sin desplazar el contenido. Al cerrarlo se invierte el gesto. Con movimiento reducido, el cambio es inmediato.
+
 ## Rachas y hábitos
 
 Al marcar una tarjeta, el círculo se rellena, se dibuja el check y el texto se tacha en 300 ms. La barra de progreso se ajusta durante 500 ms. Al desmarcar, los efectos se invierten.
@@ -67,14 +79,16 @@ Con movimiento reducido, la tarjeta y la barra muestran el resultado al instante
 
 ## Todo empieza con una semilla
 
-En el [cierre de la landing](src/app/pages/landing/landing.html), la [fotografía de musgo](public/images/musgo-bg.webp) se mueve al entrar en pantalla. El rango `entry-crossing` se adelanta media altura de la foto para que ya se mueva a la velocidad del bosque cuando asome. Recupera su encuadre original cuando el borde inferior llega a la ventana. En móvil se refleja en horizontal para dejar las gotas a la derecha del texto y el botón.
+En el [cierre de la landing](src/app/pages/landing/landing.html), la [fotografía de musgo](public/images/musgo-bg.webp) se mueve al entrar en pantalla. El rango `entry-crossing` se adelanta media altura de la foto para que el paralaje ya esté en marcha cuando asome. Recupera su encuadre original cuando el borde inferior llega a la ventana. En móvil se refleja en horizontal para dejar las gotas a la derecha del texto y el botón.
 
 El [formulario del primer hábito](src/app/pages/landing/demo-habit-dialog/demo-habit-dialog.html) aparece con un fundido de 300 ms y sube 6 px. Al guardar, la página vuelve a la demo y el foco pasa a la casilla del hábito personal. Con movimiento reducido ambos cambios son inmediatos.
 
 ## Comprobación antes de publicar
 
 - Pasa el puntero por cada control y retíralo a mitad de la transición. Comprueba que el texto y los controles vecinos permanecen fijos.
-- Prueba la portada con el móvil en ambas orientaciones. Al bajar, comprueba que el bosque se mueve más despacio que el texto desde el inicio y recupera su posición al volver arriba.
+- En escritorio, detente a mitad de cada transición. Comprueba que la sección de abajo sube por delante y que al retroceder se descubre el mismo contenido.
+- En móvil, comprueba el desplazamiento continuo hasta el pie en ambas orientaciones. Abre el menú y prueba a elegir un enlace, tocar fuera, deslizar la página y pulsar Escape. Escape debe devolver el foco al botón.
+- Gira el móvil y añade un hábito. Comprueba que puedes leer el último hábito antes de que asome el musgo.
 - Baja hasta «Todo empieza con una semilla» y vuelve a subir. Comprueba que las gotas dejan libre el título, que el musgo llega hasta el pie de página y que el fondo sigue el recorrido en ambos sentidos.
 - Desplázate hasta «Método» y vuelve al inicio. Comprueba que la hoja aparece al salir la portada, deja libres las casillas de hábitos y queda fuera del recorrido de Tab cuando está oculta.
 - Recorre los enlaces con Tab y Mayús + Tab. Comprueba el foco de «Entrar» sobre la foto, el fondo marfil y el verde, también al cruzar el límite entre secciones.

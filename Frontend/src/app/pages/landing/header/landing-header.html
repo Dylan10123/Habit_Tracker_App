@@ -1,6 +1,6 @@
 @if (theme() !== 'navigation') {
   <div
-    class="absolute inset-x-0 top-0 -z-10 h-60 max-h-(--header-shade-height) backdrop-blur-md mask-b-from-[8rem] md:h-48 md:mask-b-from-[5rem]"
+    class="absolute inset-x-0 top-0 -z-10 h-32 max-h-(--header-shade-height) backdrop-blur-md mask-b-from-[4rem] md:h-48 md:mask-b-from-[5rem]"
     [class]="{
       'bg-black/35': theme() === 'hero',
       'bg-ivory/90': theme() === 'light',
@@ -10,7 +10,7 @@
 }
 
 <header
-  class="page-grid items-center gap-y-5 py-6 **:focus-visible:focus-ring"
+  class="page-grid items-center py-4 max-md:grid-cols-[minmax(0,1fr)_auto_2.75rem] max-md:gap-x-2 md:py-6 **:focus-visible:focus-ring"
   [class]="theme()"
   [class.text-white]="theme() === 'hero'"
   [class.text-ivory]="theme() === 'forest'"
@@ -18,7 +18,7 @@
 >
   <a
     href="#inicio"
-    class="col-span-2 inline-flex items-center gap-2.5 justify-self-start md:col-span-3"
+    class="inline-flex items-center gap-2.5 justify-self-start max-md:min-h-11 md:col-span-3"
   >
     <span
       class="size-5 bg-current mask-[url(/images/brota-header-icon.svg)] mask-contain mask-no-repeat"
@@ -26,15 +26,17 @@
     <span class="text-xl font-bold tracking-widest">BROTA</span>
   </a>
   <nav
-    class="col-span-full row-start-2 flex justify-center gap-8 font-medium md:col-span-6 md:row-auto lg:gap-12 lg:text-lg"
+    aria-label="Navegación principal"
+    class="hidden justify-center gap-8 font-medium md:col-span-6 md:flex lg:gap-12 lg:text-lg"
   >
-    <a href="#metodo">Método</a>
-    <a href="#progreso">Vista previa</a>
+    @for (link of links; track link.href) {
+      <a [href]="link.href">{{ link.label }}</a>
+    }
   </nav>
   @let entryLabel = 'Entrar';
   <a
     href="#demo"
-    class="header-entry relative col-span-2 col-start-3 row-start-1 justify-self-end overflow-hidden rounded-full border border-current/60 px-6 py-2 font-semibold md:col-span-3 md:col-start-10 lg:text-lg"
+    class="header-entry relative col-start-2 row-start-1 inline-flex items-center justify-self-end overflow-hidden rounded-full border border-current/60 px-4 py-2 font-semibold max-md:min-h-11 md:col-span-3 md:col-start-10 md:px-6 lg:text-lg"
   >
     {{ entryLabel }} <span class="sr-only">en la demo</span>
     @if (theme() !== 'navigation') {
@@ -46,4 +48,47 @@
       </span>
     }
   </a>
+  @if (theme() === 'navigation') {
+    <div #menu class="relative col-start-3 row-start-1 md:hidden">
+      <button
+        #toggle
+        type="button"
+        class="pointer-events-auto grid size-11 cursor-pointer place-items-center rounded-full text-forest aria-expanded:bg-ivory"
+        aria-controls="mobile-navigation"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'"
+        (click)="menuOpen.set(!menuOpen())"
+      >
+        @if (menuOpen()) {
+          <svg lucideX aria-hidden="true"></svg>
+        }
+      </button>
+      <nav
+        id="mobile-navigation"
+        aria-label="Navegación principal"
+        class="motion-hover pointer-events-auto absolute top-full right-0 mt-3 w-56 max-w-[calc(100vw-2.5rem)] rounded-3xl border border-forest/10 bg-ivory p-2 font-medium text-forest shadow-xl shadow-bark/15"
+        [inert]="!menuOpen()"
+      >
+        @for (link of links; track link.href) {
+          @if (!$first) {
+            <div class="mx-4 h-px bg-forest/10"></div>
+          }
+          <a
+            [href]="link.href"
+            class="motion-hover flex min-h-12 items-center justify-between gap-4 rounded-2xl px-4 interact:bg-sage-light"
+            (click)="menuOpen.set(false)"
+          >
+            {{ link.label }}
+            <svg lucideChevronRight aria-hidden="true" class="size-4"></svg>
+          </a>
+        }
+      </nav>
+    </div>
+  } @else {
+    <svg
+      lucideMenu
+      aria-hidden="true"
+      class="col-start-3 row-start-1 size-6 justify-self-center md:hidden"
+    ></svg>
+  }
 </header>

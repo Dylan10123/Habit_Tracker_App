@@ -1,0 +1,121 @@
+.footer-wordmark {
+  height: var(--wordmark-height);
+}
+
+.footer-wordmark::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: min(3.5vw, 6.5svh, 4.25rem);
+  background: linear-gradient(to top, var(--color-sage-light), transparent);
+}
+
+.back-to-top {
+  right: max(0.5rem, env(safe-area-inset-right));
+  bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (width < 40rem) {
+  footer {
+    --wordmark-height: 26vw;
+    --footer-gap: clamp(2rem, 7svh, 5rem);
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
+  .footer-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    row-gap: 2rem;
+    padding-block: clamp(2.5rem, 8svh, 6rem) var(--footer-gap);
+  }
+
+  .footer-links {
+    --divider: 1px solid
+      color-mix(in srgb, var(--color-forest) 20%, transparent);
+    flex-direction: column;
+    font-size: clamp(1.625rem, min(8.7vw, 4.2svh), 2.75rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    border-block: var(--divider);
+  }
+
+  .footer-links a {
+    padding-block: clamp(0.625rem, 1.9svh, 1.25rem);
+  }
+
+  .footer-links a + a {
+    border-top: var(--divider);
+  }
+
+  /* El eje de ancho de Archivo permite letras más altas en una sola línea.
+     Al escalarlas desde el 70%, el recorte inferior sigue siendo del 30%. */
+  .footer-wordmark span {
+    font-variation-settings: 'wdth' 62;
+    transform-origin: 50% 70%;
+    scale: 1 1.25;
+  }
+
+  .footer-wordmark::after {
+    height: 70%;
+  }
+
+  /* La hoja recorre la landing y se detiene a la altura de los iconos. */
+  .back-to-top-track {
+    position: absolute;
+    inset: 0 max(1.25rem, env(safe-area-inset-right))
+      calc(var(--wordmark-height) + var(--footer-gap)) auto;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    pointer-events: none;
+  }
+
+  .back-to-top {
+    position: sticky;
+    pointer-events: auto;
+  }
+}
+
+/* En horizontal aprovechamos el ancho para mantener visibles los tres enlaces. */
+@media (28rem <= width < 40rem) and (orientation: landscape) {
+  footer {
+    --wordmark-height: 18vw;
+    --footer-gap: 1.25rem;
+  }
+
+  .footer-content {
+    padding-top: var(--footer-gap);
+    row-gap: 1rem;
+  }
+
+  .footer-brand,
+  .footer-links {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    font-size: 1.125rem;
+  }
+
+  .footer-brand .font-script {
+    margin: 0;
+    font-size: 6vw;
+  }
+
+  .footer-links a + a {
+    border: 0;
+  }
+
+  .footer-wordmark span {
+    font-variation-settings: 'wdth' 80;
+    font-size: 34.2cqw;
+    scale: none;
+  }
+}

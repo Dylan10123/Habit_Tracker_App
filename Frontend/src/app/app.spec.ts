@@ -28,9 +28,11 @@ describe('App', () => {
     const demoLinks = Array.from(
       compiled.querySelectorAll<HTMLAnchorElement>('a[href="#demo"]'),
     ).filter((link) => !link.closest('[inert]'));
-    expect(demoLinks).toHaveLength(2);
+    expect(demoLinks).toHaveLength(3);
     expect(demoLinks[0].textContent).toContain('Entrar');
     expect(demoLinks[1].textContent).toContain('Iniciar la experiencia');
+    expect(demoLinks[2]).toBe(compiled.querySelector('footer nav a[href="#demo"]'));
+    expect(demoLinks[2].textContent).toContain('Entrar');
     expect(
       compiled.querySelector('#semilla button[aria-haspopup="dialog"]')?.textContent,
     ).toContain('Crear mi primer hábito');

@@ -8,15 +8,17 @@ import {
   Injector,
   signal,
   viewChild,
+  viewChildren,
 } from '@angular/core';
-import { LucideArrowRight, LucideArrowUp } from '@lucide/angular';
+import { LucideArrowRight } from '@lucide/angular';
 import { HabitCard } from '../../shared/components/habit-card/habit-card';
 import { DemoHabitDialog } from './demo-habit-dialog/demo-habit-dialog';
+import { LandingFooter } from './footer/landing-footer';
 import { LandingHeader } from './header/landing-header';
 
 @Component({
   selector: 'app-landing',
-  imports: [LandingHeader, LucideArrowRight, LucideArrowUp, HabitCard, DemoHabitDialog],
+  imports: [LandingHeader, LandingFooter, LucideArrowRight, HabitCard, DemoHabitDialog],
   templateUrl: './landing.html',
   styleUrl: './landing.css',
 })
@@ -24,6 +26,7 @@ export class Landing {
   private readonly injector = inject(Injector);
   private readonly hero = viewChild.required<ElementRef<HTMLElement>>('hero');
   private readonly demo = viewChild.required<ElementRef<HTMLElement>>('demo');
+  private readonly panels = viewChildren<ElementRef<HTMLElement>>('panel');
   protected readonly showBackToTop = signal(false);
 
   protected readonly habits = signal([
@@ -46,6 +49,19 @@ export class Landing {
 
   constructor() {
     afterRenderEffect((onCleanup) => {
+      if (typeof ResizeObserver === 'undefined') return;
+
+      // Si el contenido crece, deja pasar el excedente antes de fijar el panel.
+      const sizes = new ResizeObserver((entries) => {
+        for (const { target, contentRect } of entries) {
+          target.parentElement?.style.setProperty('--panel-height', `${contentRect.height}px`);
+        }
+      });
+      for (const panel of this.panels()) sizes.observe(panel.nativeElement);
+      onCleanup(() => sizes.disconnect());
+    });
+
+    afterRenderEffect((onCleanup) => {
       if (typeof IntersectionObserver === 'undefined') return;
 
       // Al saltar a #metodo, el borde inferior de la portada queda justo en 0.
@@ -56,6 +72,34 @@ export class Landing {
       observer.observe(this.hero().nativeElement);
       onCleanup(() => observer.disconnect());
     });
+  }
+
+  // El navegador puede considerar visible un control tapado por el siguiente panel.
+  protected revealFocusedControl(event: FocusEvent) {
+    const target = event.target;
+    if (
+      !(target instanceof HTMLElement) ||
+      !target.matches(':focus-visible') ||
+      target.closest('dialog')
+    ) {
+      return;
+    }
+
+    const panel = target.closest('.panel');
+    const section = panel?.closest('section');
+    if (!panel || !section) return;
+
+    const header = section.querySelector('header')?.offsetHeight ?? 0;
+    const control = (target.closest('label') ?? target).getBoundingClientRect();
+    const frame = section.getBoundingClientRect();
+    const height = window.innerHeight;
+    if (control.top >= header && control.bottom <= Math.min(height, frame.bottom)) return;
+
+    // Centra el control en la zona de lectura sin avanzar a la sección siguiente.
+    const localTop = control.top - panel.getBoundingClientRect().top;
+    const center = localTop - (height + header - control.height) / 2;
+    const offset = Math.max(0, Math.min(center, frame.height - height));
+    window.scrollBy({ top: frame.top + offset, behavior: 'instant' });
   }
 
   protected setHabitDone(id: string, done: boolean) {

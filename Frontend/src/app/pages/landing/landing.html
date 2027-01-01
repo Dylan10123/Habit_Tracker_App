@@ -1,215 +1,210 @@
-<app-landing-header theme="navigation" />
-<main class="bg-ivory text-bark">
-  <section
-    #hero
-    id="inicio"
-    class="relative isolate overflow-clip bg-bark text-white"
-  >
-    <img
-      src="/images/HERO-bg.webp"
-      alt=""
-      fetchpriority="high"
-      class="hero-forest absolute inset-0 -z-20 size-full object-cover object-[58%_center]"
-    />
-    <div
-      class="absolute inset-0 -z-10 bg-linear-to-t from-black/50 via-black/10 to-transparent"
-    ></div>
-    <app-landing-header theme="hero" />
+<main
+  class="relative bg-ivory text-bark [&_section_:focus-visible]:scroll-mt-28 md:[&_section_:focus-visible]:scroll-mt-40"
+  (focusin)="revealFocusedControl($event)"
+>
+  <div class="header-track">
+    <app-landing-header theme="navigation" />
+  </div>
+  <section #hero id="inicio">
+    <div class="panel-track">
+      <div #panel class="panel isolate overflow-clip bg-bark text-white">
+        <img
+          src="/images/HERO-bg.webp"
+          alt=""
+          fetchpriority="high"
+          class="hero-forest absolute inset-0 -z-20 size-full object-cover object-[58%_center]"
+        />
+        <div
+          class="absolute inset-0 -z-10 bg-linear-to-t from-black/50 via-black/10 to-transparent"
+        ></div>
+        <app-landing-header theme="hero" />
 
-    <div class="page-grid min-h-svh pt-56 pb-14 md:pt-44 md:pb-20 2xl:pb-28">
-      <div class="col-span-full self-end">
-        <h1
-          class="font-script text-[min(11vw,15svh,9.5rem)] leading-none drop-shadow-md md:text-[min(8vw,15svh,9.5rem)]"
-        >
-          <span class="block">Cultiva</span>
-          <span
-            class="block mt-[-0.23em] ms-[1.3em] font-sans text-[0.88em] font-extrabold whitespace-nowrap text-[#b3bda2] uppercase"
-            >tus hábitos</span
-          >
-          <span class="relative block mt-[-0.29em] ms-[2.95em]">cada día</span>
-        </h1>
-        <p
-          class="mt-8 max-w-[48ch] text-lg leading-relaxed text-pretty drop-shadow-md lg:text-xl 2xl:mt-12 2xl:text-[1.35rem]"
-        >
-          Un espacio tranquilo donde tus pequeños gestos diarios echan raíces y,
-          con el tiempo, florecen.
-        </p>
-        <a
-          href="#demo"
-          class="experience-link group relative isolate mt-8 inline-flex items-center gap-4 rounded-full px-8 py-4 font-medium text-bark interact:[--fill:100%] interact:[--tip:1.75em] focus-visible:focus-ring lg:text-lg 2xl:mt-12 2xl:px-10 2xl:py-5"
-        >
-          Iniciar la experiencia
-          <svg
-            lucideArrowRight
-            aria-hidden="true"
-            class="motion-hover group-interact:opacity-0"
-          ></svg>
-        </a>
+        <div class="page-grid min-h-dvh pt-32 pb-14 md:pt-44 md:pb-20 2xl:pb-28">
+          <div class="col-span-full self-end">
+            <h1
+              class="font-script text-[min(11vw,15svh,9.5rem)] leading-none drop-shadow-md md:text-[min(8vw,15svh,9.5rem)]"
+            >
+              <span class="block">Cultiva</span>
+              <span
+                class="block mt-[-0.23em] ms-[1.3em] font-sans text-[0.88em] font-extrabold whitespace-nowrap text-[#b3bda2] uppercase"
+                >tus hábitos</span
+              >
+              <span class="relative block mt-[-0.29em] ms-[2.95em]">cada día</span>
+            </h1>
+            <p
+              class="mt-8 max-w-[48ch] text-lg leading-relaxed text-pretty drop-shadow-md lg:text-xl 2xl:mt-12 2xl:text-[1.35rem]"
+            >
+              Un espacio tranquilo donde tus pequeños gestos diarios echan raíces y,
+              con el tiempo, florecen.
+            </p>
+            <a
+              href="#demo"
+              class="experience-link group relative isolate mt-8 inline-flex items-center gap-4 rounded-full px-8 py-4 font-medium text-bark interact:[--fill:100%] interact:[--tip:1.75em] focus-visible:focus-ring lg:text-lg 2xl:mt-12 2xl:px-10 2xl:py-5"
+            >
+              Iniciar la experiencia
+              <svg
+                lucideArrowRight
+                aria-hidden="true"
+                class="motion-hover group-interact:opacity-0"
+              ></svg>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="metodo">
-    <app-landing-header theme="light" />
-    <div class="page-grid gap-y-10 pt-56 pb-20 md:pt-44 lg:pb-32">
-      <h2
-        class="col-span-full text-4xl font-semibold tracking-tight text-forest lg:text-6xl"
-      >
-        Así funciona
-        <span class="font-script text-[1.35em] font-normal">Brota</span>
-      </h2>
-      <article class="col-span-4 border-t border-forest/30 pt-6">
-        <h3 class="text-2xl font-semibold">Elige un hábito</h3>
-        <p class="mt-3 max-w-sm text-lg leading-relaxed max-md:mr-10">
-          Empieza con algo concreto, como leer diez minutos cada noche. Elige un
-          objetivo diario o semanal.
-        </p>
-      </article>
-      <article class="col-span-4 border-t border-forest/30 pt-6">
-        <h3 class="text-2xl font-semibold">Marca lo que has hecho</h3>
-        <p class="mt-3 max-w-sm text-lg leading-relaxed max-md:mr-10">
-          Cuando cierres el libro, marca la lectura en tu lista de hoy. Con un
-          toque queda registrada.
-        </p>
-      </article>
-      <article class="col-span-4 border-t border-forest/30 pt-6">
-        <h3 class="text-2xl font-semibold">Sigue tu racha</h3>
-        <p class="mt-3 mr-10 max-w-sm text-lg leading-relaxed md:mr-8">
-          Consulta cuántos días seguidos has leído y vuelve a tu historial para
-          ver cómo cambia tu rutina.
-        </p>
-      </article>
-    </div>
-  </section>
-
-  <section id="progreso" class="min-h-svh bg-forest text-ivory">
-    <app-landing-header theme="forest" />
-    <div class="page-grid items-center gap-y-6 pt-56 pb-20 md:gap-y-12 md:pt-44 lg:pb-32">
-      <div class="col-span-full lg:col-span-5">
-        <h2 class="text-4xl font-semibold tracking-tight lg:text-6xl">
-          Tu progreso,
-          <span class="mt-2 block font-script text-[1.35em] font-normal"
-            >de un vistazo</span
+    <div class="panel-track">
+      <div #panel class="panel bg-ivory">
+        <app-landing-header theme="light" class="[--header-shade-height:10rem]" />
+        <div class="page-grid gap-y-7 pt-28 pb-10 md:gap-y-10 md:pt-44 md:pb-20 lg:pb-32">
+          <h2
+            class="col-span-full text-4xl font-semibold tracking-tight text-forest lg:text-6xl"
           >
-        </h2>
-        <p class="mt-4 max-w-md text-lg leading-relaxed text-pretty md:mt-6">
-          @if (personalHabit(); as habit) {
-            @if (habit.done) {
-              Ya tienes tu primera hoja. Cada día que repitas tu hábito, tu racha crecerá.
-            } @else {
-              Tu hábito ya está en la demo. Márcalo para ver brotar tu primera hoja.
-            }
-          } @else {
-            Prueba la demo. Marca «Leer 20 páginas» y verás florecer tu racha
-            al llegar a 31 días.
-          }
-        </p>
-      </div>
-      <div
-        #demo
-        id="demo"
-        [class.has-personal-habit]="personalHabit()"
-        class="col-span-full rounded-3xl bg-ivory p-4 text-bark shadow-xl sm:p-6 lg:col-span-6 lg:col-start-7 lg:scroll-mt-44 2xl:p-8"
-      >
-        <div class="rounded-2xl border border-[#e6dfd0] bg-surface p-4 sm:px-5">
-          <div class="flex items-baseline justify-between gap-2">
-            <span class="font-medium">Hoy</span>
-            <span aria-live="polite" aria-atomic="true" class="text-sm text-forest tabular-nums">
-              {{ completed() }} de {{ habits().length }} completados
-            </span>
-          </div>
-          <progress
-            class="mt-3 block h-1.5 w-full overflow-hidden rounded-full bg-[#eef0ea] text-sage"
-            [value]="completed()"
-            [max]="habits().length"
-            aria-label="Hábitos completados"
-          ></progress>
+            Así funciona
+            <span class="font-script text-[1.35em] font-normal">Brota</span>
+          </h2>
+          <article class="col-span-4 border-t border-forest/30 pt-4 md:pt-6">
+            <h3 class="text-2xl font-semibold">Elige un hábito</h3>
+            <p class="mt-2 md:mt-3 max-w-sm text-lg leading-relaxed max-md:mr-10">
+              Empieza con algo concreto, como leer diez minutos cada noche. Elige un
+              objetivo diario o semanal.
+            </p>
+          </article>
+          <article class="col-span-4 border-t border-forest/30 pt-4 md:pt-6">
+            <h3 class="text-2xl font-semibold">Marca lo que has hecho</h3>
+            <p class="mt-2 md:mt-3 max-w-sm text-lg leading-relaxed max-md:mr-10">
+              Cuando cierres el libro, marca la lectura en tu lista de hoy. Con un
+              toque queda registrada.
+            </p>
+          </article>
+          <article class="col-span-4 border-t border-forest/30 pt-4 md:pt-6">
+            <h3 class="text-2xl font-semibold">Sigue tu racha</h3>
+            <p class="mt-2 md:mt-3 mr-10 max-w-sm text-lg leading-relaxed md:mr-8">
+              Consulta cuántos días seguidos has leído y vuelve a tu historial para
+              ver cómo cambia tu rutina.
+            </p>
+          </article>
         </div>
-        <h3 class="mt-6 mb-3 text-xs font-medium tracking-[0.14em] text-forest uppercase">
-          Hábitos de hoy
-        </h3>
-        <ul class="grid gap-3">
-          @for (habit of habits(); track habit.id) {
-            <li>
-              <app-habit-card
-                [name]="habit.name"
-                [category]="habit.category"
-                [days]="habit.previousDays + (habit.done ? 1 : 0)"
-                [done]="habit.done"
-                (doneChange)="setHabitDone(habit.id, $event)"
-              />
-            </li>
-          }
-        </ul>
       </div>
     </div>
   </section>
 
-  <section
-    id="semilla"
-    aria-labelledby="seed-title"
-    class="relative isolate grid min-h-[calc(100svh-5.5rem)] content-center"
-  >
-    <app-landing-header theme="light" class="[--header-shade-height:10rem]" />
-    <img
-      src="/images/musgo-bg.webp"
-      width="1672"
-      height="941"
-      alt=""
-      loading="lazy"
-      class="seed-moss pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[clamp(82vw,55%,100vw)] w-full mask-t-from-[74%] object-cover object-[30%_bottom] max-[22rem]:object-[40%_bottom] max-md:-scale-x-100 md:h-[min(100%,79vw)] md:object-[center_62%]"
-    />
-    <div class="page-grid pt-48 pb-[clamp(6rem,50svh_-_15rem,10rem)] md:pt-44 md:pb-[clamp(7rem,10vw,11rem)]">
-      <div class="col-span-full flex flex-col items-start text-left md:items-center md:text-center">
-        <h2
-          id="seed-title"
-          class="text-[clamp(2rem,10vw,2.875rem)] leading-none font-semibold tracking-tight text-[#2c3b28] md:text-[clamp(2.875rem,min(6vw,8.5svh),5rem)]"
-        >
-          Todo empieza
-          <span class="mt-1 block font-script text-[1.38em] font-normal tracking-normal text-forest">
-            con una semilla.
-          </span>
-        </h2>
-        <p class="mt-4 max-w-[14em] text-balance min-[23rem]:text-lg min-[23rem]:leading-relaxed md:max-w-lg lg:text-xl">
-          Elige algo pequeño que te apetezca repetir mañana.
-        </p>
-        <button
-          type="button"
-          class="experience-link group relative isolate mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-4 font-medium text-ivory max-[22rem]:px-4 md:gap-4 md:px-8 interact:[--fill:100%] interact:[--tip:1.75em] focus-visible:focus-ring lg:text-lg"
-          aria-haspopup="dialog"
-          (click)="habitDialog.open()"
-        >
-          {{ personalHabit() ? 'Editar mi hábito' : 'Crear mi primer hábito' }}
-          <svg
-            lucideArrowRight
-            aria-hidden="true"
-            class="motion-hover group-interact:opacity-0"
-          ></svg>
-        </button>
+  <section id="progreso">
+    <div #demo id="demo" class="panel-track">
+      <div #panel class="panel bg-forest text-ivory">
+        <app-landing-header theme="forest" class="[--header-shade-height:10rem]" />
+        <div class="page-grid items-center gap-y-6 pt-28 pb-10 md:gap-y-12 md:pt-44 md:pb-20 lg:pt-[clamp(8rem,18svh,11rem)] lg:pb-[clamp(4rem,10svh,8rem)]">
+          <div class="col-span-full lg:col-span-5">
+            <h2 class="text-4xl font-semibold tracking-tight lg:text-6xl">
+              Tu progreso,
+              <span class="mt-2 block font-script text-[1.35em] font-normal"
+                >de un vistazo</span
+              >
+            </h2>
+            <p class="mt-4 max-w-md text-lg leading-relaxed text-pretty md:mt-6">
+              @if (personalHabit(); as habit) {
+                @if (habit.done) {
+                  Ya tienes tu primera hoja. Cada día que repitas tu hábito, tu racha crecerá.
+                } @else {
+                  Tu hábito ya está en la demo. Márcalo para ver brotar tu primera hoja.
+                }
+              } @else {
+                Prueba la demo. Marca «Leer 20 páginas» y verás florecer tu racha
+                al llegar a 31 días.
+              }
+            </p>
+          </div>
+          <div
+            class="col-span-full rounded-3xl bg-ivory p-4 text-bark shadow-xl sm:p-6 lg:col-span-6 lg:col-start-7 2xl:p-8"
+          >
+            <div class="rounded-2xl border border-[#e6dfd0] bg-surface p-4 sm:px-5">
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="font-medium">Hoy</span>
+                <span aria-live="polite" aria-atomic="true" class="text-sm text-forest tabular-nums">
+                  {{ completed() }} de {{ habits().length }} completados
+                </span>
+              </div>
+              <progress
+                class="mt-3 block h-1.5 w-full appearance-none overflow-hidden rounded-full border-0 bg-[#eef0ea] text-sage"
+                [value]="completed()"
+                [max]="habits().length"
+                aria-label="Hábitos completados"
+              ></progress>
+            </div>
+            <h3 class="mt-6 mb-3 text-xs font-medium tracking-[0.14em] text-forest uppercase">
+              Hábitos de hoy
+            </h3>
+            <ul class="grid gap-3">
+              @for (habit of habits(); track habit.id) {
+                <li>
+                  <app-habit-card
+                    [name]="habit.name"
+                    [category]="habit.category"
+                    [days]="habit.previousDays + (habit.done ? 1 : 0)"
+                    [done]="habit.done"
+                    (doneChange)="setHabitDone(habit.id, $event)"
+                  />
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
-    <app-demo-habit-dialog
-      #habitDialog
-      [habitName]="personalHabit()?.name ?? ''"
-      (habitChange)="setPersonalHabit($event)"
-    />
+  </section>
+
+  <section id="semilla" aria-labelledby="seed-title">
+    <div class="header-track">
+      <app-landing-header theme="light" class="[--header-shade-height:10rem]" />
+    </div>
+    <div class="panel-track">
+      <div #panel class="panel isolate">
+        <img
+          src="/images/musgo-bg.webp"
+          width="1672"
+          height="941"
+          alt=""
+          loading="lazy"
+          class="seed-moss pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[clamp(82vw,55%,100vw)] w-full mask-t-from-[74%] object-cover object-[30%_bottom] max-[22rem]:object-[40%_bottom] max-md:-scale-x-100 md:h-[min(100%,79vw)] md:object-[center_62%]"
+        />
+        <div class="page-grid pt-32 pb-[clamp(6rem,50svh_-_15rem,10rem)] md:pt-44 md:pb-[clamp(7rem,10vw,11rem)]">
+          <div class="col-span-full flex flex-col items-start text-left md:items-center md:text-center">
+            <h2
+              id="seed-title"
+              class="text-[clamp(2rem,10vw,2.875rem)] leading-none font-semibold tracking-tight text-[#2c3b28] md:text-[clamp(2.875rem,min(6vw,8.5svh),5rem)]"
+            >
+              Todo empieza
+              <span class="mt-1 block font-script text-[1.38em] font-normal tracking-normal text-forest">
+                con una semilla.
+              </span>
+            </h2>
+            <p class="mt-4 max-w-[14em] text-balance min-[23rem]:text-lg min-[23rem]:leading-relaxed md:max-w-lg lg:text-xl">
+              Elige algo pequeño que te apetezca repetir mañana.
+            </p>
+            <button
+              type="button"
+              class="experience-link group relative isolate mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-4 font-medium text-ivory max-[22rem]:px-4 md:gap-4 md:px-8 interact:[--fill:100%] interact:[--tip:1.75em] focus-visible:focus-ring lg:text-lg"
+              aria-haspopup="dialog"
+              (click)="habitDialog.open()"
+            >
+              {{ personalHabit() ? 'Editar mi hábito' : 'Crear mi primer hábito' }}
+              <svg
+                lucideArrowRight
+                aria-hidden="true"
+                class="motion-hover group-interact:opacity-0"
+              ></svg>
+            </button>
+          </div>
+        </div>
+        <app-demo-habit-dialog
+          #habitDialog
+          [habitName]="personalHabit()?.name ?? ''"
+          (habitChange)="setPersonalHabit($event)"
+        />
+      </div>
+    </div>
   </section>
 </main>
-<footer class="bg-ivory text-forest">
-  <div class="page-grid items-center py-8">
-    <span class="col-span-2 font-bold tracking-widest">BROTA</span>
-    <a
-      href="#inicio"
-      inert
-      [attr.inert]="showBackToTop() ? null : ''"
-      class="back-to-top group motion-hover fixed z-20 grid size-11 place-items-center rounded-tl-[100%] rounded-br-[14%] border border-ivory/70 bg-moss pt-2.5 pl-2.5 text-ivory shadow-md interact:bg-forest focus-visible:focus-ring inert:opacity-0 motion-safe:inert:translate-y-(--motion-distance-lg) sm:size-12 md:size-16 md:pt-3 md:pl-3"
-    >
-      <span class="sr-only">Volver arriba</span>
-      <svg
-        lucideArrowUp
-        aria-hidden="true"
-        class="motion-hover motion-safe:group-interact:-translate-y-(--motion-distance-sm) md:size-6"
-      ></svg>
-    </a>
-  </div>
-</footer>
+<app-landing-footer class="isolate block" [showBackToTop]="showBackToTop()" />

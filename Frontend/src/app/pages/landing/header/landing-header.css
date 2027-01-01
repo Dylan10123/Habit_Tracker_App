@@ -7,8 +7,20 @@
   pointer-events: auto;
 }
 
+#mobile-navigation {
+  transition-property: opacity, translate, visibility;
+}
+
+#mobile-navigation[inert] {
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 calc(-1 * var(--motion-distance-md));
+}
+
 @media (hover: hover) {
-  .navigation a:not(.header-entry):hover {
+  .navigation > a:not(.header-entry):hover,
+  .navigation > nav a:hover {
     background-color: rgb(128 128 128 / 18%);
   }
 }

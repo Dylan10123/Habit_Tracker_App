@@ -1,3 +1,9 @@
+:host {
+  --wordmark-height: clamp(4.5rem, min(13vw, 21svh), 16rem);
+  position: relative;
+  display: block;
+}
+
 /* La navegación recibe la interacción y cada cabecera revela su propio color. */
 :host:has(.navigation .header-entry:is(:focus-visible, :active)) {
   --entry-inset: 0%;
@@ -9,21 +15,82 @@
   }
 }
 
-/* Cada sección muestra solo la parte de su cabecera que cruza sus límites. */
 main > section {
+  position: relative;
+  display: flow-root;
+  --overlap: 0px;
+}
+
+.panel {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 100dvh;
   clip-path: inset(0);
 }
 
-main > section :focus-visible {
-  scroll-margin-top: 10rem;
+/* En móvil, también en horizontal, cada sección sigue el desplazamiento. */
+@media (width >= 48rem) and (height >= 32rem) and (prefers-reduced-motion: no-preference) {
+  main > section {
+    --overlap: 100dvh;
+  }
+
+  #inicio {
+    --forest-shift: -30dvh;
+    --forest-range: exit;
+  }
+
+  /* El pie de escritorio es más corto y comparte la vista final con el musgo. */
+  #semilla {
+    --overlap: calc(var(--wordmark-height) / 2);
+  }
+
+  /* La sección siguiente empieza donde acaba el contenido. El espacio extra
+     mantiene el panel fijo hasta que la siguiente sección lo cubre. */
+  .panel-track {
+    margin-bottom: calc(-1 * var(--overlap));
+  }
+
+  .panel-track::after {
+    content: '';
+    display: block;
+    height: var(--overlap);
+  }
+
+  .panel {
+    position: sticky;
+    top: min(0px, 100dvh - var(--panel-height));
+  }
+}
+
+/* La navegación y su última copia dejan de estar fijas al entrar los enlaces del pie. */
+.header-track {
+  position: absolute;
+  inset: 0 0 100dvh;
+  pointer-events: none;
+}
+
+.header-track app-landing-header {
+  display: block;
+  position: sticky;
+  height: 0;
+}
+
+/* La copia ya está anclada arriba cuando la sección empieza a entrar. */
+#semilla .header-track {
+  top: -100dvh;
 }
 
 #semilla {
+  clip-path: inset(0 0 calc(-1 * var(--overlap)));
+}
+
+#semilla .panel {
   background: linear-gradient(var(--color-ivory) 9%, #f0f0d9 61%, #e0e0bb);
 }
 
 /* La luz detrás del texto mantiene el contraste sin cubrir los detalles del musgo. */
-#semilla::before {
+#semilla .panel::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -38,7 +105,7 @@ main > section :focus-visible {
 }
 
 @media (width >= 48rem) {
-  #semilla::before {
+  #semilla .panel::before {
     background: radial-gradient(
       ellipse 33% 55% at 50% 49%,
       #faf8f3a1,
@@ -61,7 +128,7 @@ main > section :focus-visible {
 }
 
 @media (width < 48rem) and (height < 40rem) {
-  #semilla > .page-grid {
+  #semilla .page-grid {
     padding-bottom: 5rem;
   }
 }
@@ -112,28 +179,9 @@ main > section :focus-visible {
   }
 }
 
-.back-to-top {
-  right: max(0.5rem, env(safe-area-inset-right));
-  bottom: max(0.5rem, env(safe-area-inset-bottom));
-}
-
-/* En una sola columna, deja sitio para la indicación de la demo si cabe. */
-@media (width < 64rem) {
-  #demo {
-    scroll-margin-top: min(50svh, 26rem);
-  }
-}
-
-/* Deja visible el primer hábito al regresar del formulario en pantallas bajas. */
-@media (height < 38rem) {
-  #demo.has-personal-habit {
-    scroll-margin-top: max(4rem, 100svh - 21rem);
-  }
-}
-
-#demo progress {
-  appearance: none;
-  border: 0;
+/* Al entrar por la demo se prioriza el primer hábito en pantallas bajas. */
+#demo {
+  scroll-margin-top: clamp(-15rem, 100dvh - var(--panel-height), 0px);
 }
 
 #demo progress::-webkit-progress-bar {
@@ -165,23 +213,28 @@ main > section :focus-visible {
     transition-timing-function: var(--motion-ease);
   }
 
-  /* Ambas fotos recorren el 70% de la distancia del texto. */
-  @supports (animation-timeline: view()) and (animation-range: exit-crossing) {
-    .hero-forest,
-    .seed-moss {
-      --parallax-distance: 30%;
-      animation: photo-scroll linear both;
-      animation-timeline: view();
+  @supports (animation-timeline: view()) and (animation-range: entry-crossing) {
+    /* La sección sigue en el flujo aunque su contenido ya esté fijo. */
+    #inicio {
+      view-timeline-name: --hero-scroll;
     }
 
+    .hero-forest,
+    .seed-moss {
+      animation: photo-scroll linear both;
+    }
+
+    /* En el flujo normal el bosque se retrasa respecto al texto. */
     .hero-forest {
-      --parallax-end: var(--parallax-distance);
-      animation-range: exit-crossing;
+      --parallax-end: var(--forest-shift, 30%);
+      animation-timeline: --hero-scroll;
+      animation-range: var(--forest-range, exit-crossing);
     }
 
     /* El musgo empieza fuera de la vista y llega al pie sin dejar un hueco. */
     .seed-moss {
-      --parallax-start: calc(-1.5 * var(--parallax-distance));
+      --parallax-start: -45%;
+      animation-timeline: view();
       animation-range: entry-crossing -50% entry-crossing 100%;
     }
 
